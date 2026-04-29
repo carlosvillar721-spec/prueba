@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infografía · Trucha Arco Iris en Jaulas Flotantes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── RESET & TOKENS ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --c-sky:     #c8e3ea;
+      --c-ocean:   #306182;
+      --c-moss:    #5e7750;
+      --c-foam:    #e8f4f7;
+      --c-ink:     #1a2e3b;
+      --c-mist:    #a0bbc5;
+      --c-gold:    #d4a843;
+      --radius:    14px;
+      --gap:       1.25rem;
+      --transition: 0.32s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(160deg, #0d2033 0%, #153347 55%, #0d2033 100%);
+      min-height: 100vh;
+      color: var(--c-ink);
+      padding: 2rem 1rem 3rem;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      max-width: 960px;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(200,227,234,.12);
+      border: 1px solid rgba(200,227,234,.25);
+      color: var(--c-sky);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .35rem .9rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+
+    .header-badge svg { width: 14px; height: 14px; fill: var(--c-gold); }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 5vw, 2.8rem);
+      color: #fff;
+      line-height: 1.15;
+      letter-spacing: -.01em;
+      margin-bottom: .75rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--c-sky);
+    }
+
+    .header-sub {
+      font-size: clamp(.85rem, 2vw, 1rem);
+      color: var(--c-mist);
+      font-weight: 300;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .header-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      margin-top: 1.1rem;
+      font-size: .78rem;
+      color: rgba(200,227,234,.5);
+      font-style: italic;
+    }
+
+    .header-hint::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: rgba(200,227,234,.35);
+    }
+
+    /* ── GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+      gap: var(--gap);
+      max-width: 960px;
+      margin: 0 auto;
+      align-items: stretch;
+    }
+
+    /* ── CARD ── */
+    .card {
+      position: relative;
+      border-radius: var(--radius);
+      background: var(--c-ocean);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+      min-height: 180px;
+      outline: none;
+    }
+
+    /* decorative corner accent */
+    .card::after {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: rgba(200,227,234,.06);
+      transition: transform var(--transition), opacity var(--transition);
+      pointer-events: none;
+    }
+
+    .card:hover,
+    .card:focus-visible,
+    .card.active {
+      transform: translateY(-5px) scale(1.015);
+      box-shadow:
+        0 20px 40px rgba(0,0,0,.35),
+        inset 0 0 0 1.5px rgba(200,227,234,.35),
+        inset 0 30px 60px rgba(200,227,234,.08);
+    }
+
+    .card:hover::after,
+    .card:focus-visible::after,
+    .card.active::after {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+
+    /* ── CARD HEADER STRIP ── */
+    .card-top {
+      background: var(--c-sky);
+      padding: 1rem 1.1rem .8rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      flex-shrink: 0;
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      background: rgba(48,97,130,.18);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background var(--transition);
+    }
+
+    .card-icon svg {
+      width: 28px;
+      height: 28px;
+      fill: var(--c-ocean);
+      transition: fill var(--transition);
+    }
+
+    .card-icon svg path,
+    .card-icon svg circle,
+    .card-icon svg ellipse {
+      fill: inherit;
+    }
+
+    /* icon10 has stroke, override */
+    .card-icon svg.stroke-icon {
+      fill: none !important;
+      stroke: var(--c-ocean);
+      stroke-miterlimit: 10;
+    }
+
+    .card-icon svg.stroke-icon path,
+    .card-icon svg.stroke-icon ellipse {
+      fill: none !important;
+      stroke: inherit;
+    }
+
+    .card-title {
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--c-ink);
+      line-height: 1.2;
+      letter-spacing: -.01em;
+    }
+
+    .card-category {
+      font-size: .68rem;
+      font-weight: 500;
+      color: var(--c-ocean);
+      opacity: .75;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      margin-top: .15rem;
+    }
+
+    /* ── CARD BODY ── */
+    .card-body {
+      flex: 1;
+      padding: 1rem 1.1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: .4rem;
+    }
+
+    .card-stat {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.55rem, 4vw, 2rem);
+      color: #fff;
+      line-height: 1;
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity var(--transition),
+        transform var(--transition);
+    }
+
+    .card-stat span {
+      font-size: .6em;
+      color: var(--c-sky);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+    }
+
+    .card-desc {
+      font-size: .8rem;
+      color: rgba(200,227,234,.7);
+      font-weight: 300;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(6px);
+      transition:
+        opacity var(--transition) .06s,
+        transform var(--transition) .06s;
+    }
+
+    .card-divider {
+      width: 0;
+      height: 2px;
+      background: var(--c-gold);
+      border-radius: 2px;
+      transition: width var(--transition);
+      margin-bottom: .1rem;
+    }
+
+    /* Reveal on interact */
+    .card:hover .card-stat,
+    .card:focus-visible .card-stat,
+    .card.active .card-stat,
+    .card:hover .card-desc,
+    .card:focus-visible .card-desc,
+    .card.active .card-desc {
+      opacity: 1;
+      transform: none;
+    }
+
+    .card:hover .card-divider,
+    .card:focus-visible .card-divider,
+    .card.active .card-divider {
+      width: 38px;
+    }
+
+    /* Accent moss color variant for every 3rd card */
+    .card:nth-child(3n) .card-top {
+      background: color-mix(in srgb, var(--c-sky) 85%, var(--c-moss) 15%);
+    }
+
+    /* ── WAVE DIVIDER ── */
+    .wave-divider {
+      max-width: 960px;
+      margin: 0 auto 2.5rem;
+      opacity: .18;
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      max-width: 960px;
+      margin: 2.5rem auto 0;
+      border-top: 1px solid rgba(200,227,234,.12);
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem 2rem;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .footer-source {
+      font-size: .75rem;
+      color: var(--c-mist);
+      font-weight: 300;
+      max-width: 500px;
+      line-height: 1.55;
+    }
+
+    .footer-source strong {
+      color: var(--c-sky);
+      font-weight: 500;
+    }
+
+    .footer-credit {
+      font-size: .72rem;
+      color: rgba(200,227,234,.4);
+      font-style: italic;
+      align-self: flex-end;
+    }
+
+    .footer-credit strong {
+      color: var(--c-gold);
+      font-style: normal;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      body { padding: 1.25rem .75rem 2.5rem; }
+      .grid { gap: .9rem; }
+      .card { min-height: 160px; }
+      .card-stat { font-size: 1.5rem; }
+    }
+
+    /* ── REDUCED MOTION ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="site-header">
+    <div class="header-badge">
+      <svg viewBox="0 0 16 16"><path d="M8 1l2 5h5l-4 3 1.5 5L8 11.5 3.5 14 5 9 1 6h5z"/></svg>
+      Manual de Cultivo · FONDEPES 2004
+    </div>
+    <h1>Trucha <em>Arco Iris</em><br>en Jaulas Flotantes</h1>
+    <p class="header-sub">Parámetros técnicos clave para el cultivo de <em>Oncorhynchus mykiss</em> en sistemas de jaulas flotantes según el manual oficial peruano.</p>
+    <p class="header-hint">Pasa el cursor o toca cada tarjeta para revelar los datos</p>
+  </header>
+
+  <!-- ═══ GRID ═══ -->
+  <main class="grid" aria-label="Estadísticas del cultivo de trucha arco iris">
+
+    <!-- 1 · Alimentación -->
+    <article class="card" tabindex="0" role="button" aria-label="Tasa de alimentación para alevines">
+      <div class="card-top">
+        <div class="card-icon">
+          <!-- canasta -->
+          <svg viewBox="0 0 104 89" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" d="M80.86,46.69H24.89v-4.75h11.58l-.96,1.58c-.96.79-.96,1.58,0,1.58,0,.79.96.79.96.79l.96-.79,2.89-3.16h26.05l1.93,3.16c.96,0,.96.79,1.93.79v-.79c.96,0,.96-.79.96-1.58l-1.93-1.58h11.58v4.75ZM72.17,69.63h-38.59l-4.82-20.56h10.61v15.82c0,.79,0,1.58.96,1.58s1.93-.79,1.93-1.58v-15.82h5.79v15.82c0,.79,0,1.58.96,1.58s1.93-.79,1.93-1.58v-15.82h4.82v15.82c0,.79.96.79.96.79.96,0,1.93,0,1.93-.79v-15.82h5.79v15.82c0,.79.96.79.96.79.96,0,1.93,0,1.93-.79v-15.82h9.65l-4.82,20.56ZM82.79,39.57h-15.44l-9.65-11.86c-.96-.79-1.93-.79-2.89,0v1.58l8.68,10.28h-21.23l8.68-10.28c.96-.79.96-1.58,0-1.58-.96-.79-1.93-.79-1.93,0l-10.61,11.86h-15.44s-.96.79-.96,1.58v7.12c0,.79.96.79.96.79h2.89l4.82,22.15c0,.79.96.79,1.93.79h41.49s.96,0,.96-.79l4.82-22.15h2.89q.96,0,.96-.79v-7.12c0-.79,0-1.58-.96-1.58Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Alimentación</div>
+          <div class="card-category">Alevines</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-divider"></div>
+        <div class="card-stat">8–9 <span>% biomasa/día</span></div>
+        <div class="card-desc">Tasa de alimentación recomendada sobre la biomasa total de alevines en cultivo intensivo.</div>
+      </div>
+    </article>
+
+    <!-- 2 · Temperatura -->
+    <article class="card" tabindex="0" role="button" aria-label="Temperatura óptima de crecimiento">
+      <div class="card-top">
+        <div class="card-icon">
+          <!-- agua (gota) -->
+          <svg viewBox="0 0 104 89" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" d="M39.23,55.86c-5.13,0-8.87-4.18-8.87-8.82v-2.79h.47c.47-2.79,6.53-13.46,8.4-17.18,1.87,3.71,7.47,14.39,8.4,16.71v.46c.47.93.47,1.86.47,2.79,0,4.64-4.2,8.82-8.87,8.82ZM49.03,43.79h0v-.46c-.93-2.79-8.87-17.64-9.33-18.11,0-.46-.47-.46-.47-.46q-.47,0-.93.46c0,.46-8.4,15.32-9.33,18.11v.46c0,.93-.47,2.32-.47,3.25,0,5.57,4.67,10.21,10.73,10.21,5.6,0,10.27-4.64,10.27-10.21,0-.93,0-2.32-.47-3.25Z"/>
+            <circle cx="44" cy="48.75" r="1.5"/>
+            <path fill-rule="evenodd" d="M44.5,45.75h0q.5-.46.5-.91l-4-9.13c0-.46-.5-.46-1-.46s-.5.46-.5.91l4,9.13s.5.46,1,.46Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Temperatura</div>
+          <div class="card-category">Crecimiento óptimo</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-divider"></div>
+        <div class="card-stat">11–15 <span>°C</span></div>
+        <div class="card-desc">Rango térmico ideal para el máximo desarrollo fisiológico de la trucha arco iris.</div>
+      </div>
+    </article>
+
+    <!-- 3 · Densidad -->
+    <article class="card" tabindex="0" role="button" aria-label="Densidad máxima en jaulas">
+      <div class="card-top">
+        <div class="card-icon">
+          <!-- tina con pescados -->
+          <svg viewBox="0 0 104 89" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" d="M84.77,51.08s-.92,1.2-.92,2.41c0,6.02-4.58,13.25-20.14,13.25s-19.23-7.23-19.23-13.25c0-1.2-.92-2.41-1.83-2.41,0,0-.92,1.2-.92,2.41,0,8.43,6.41,15.66,21.97,15.66s21.97-7.23,21.97-15.66c0-1.2,0-2.41-.92-2.41Z"/>
+            <path fill-rule="evenodd" d="M60.27,52.12s-.21,0-.21.16c.02.76-1.02,1.7-4.67,1.78s-4.52-.81-4.54-1.57c0-.15-.22-.15-.43-.14,0,0-.21,0-.21.16.03,1.22,1.56,2.1,5.2,2.02s5.11-1.03,5.08-2.25q0-.15-.22-.15Z"/>
+            <path fill-rule="evenodd" d="M50.51,52.8s.21,0,.21-.16c-.04-.76.99-1.71,4.63-1.85s4.54.74,4.57,1.5c0,.15.22.14.44.14,0,0,.21,0,.21-.16-.06-1.22-1.6-2.07-5.24-1.94s-5.09,1.11-5.04,2.33q0,.15.22.14Z"/>
+            <path fill-rule="evenodd" d="M84.56,49.95s-.91.54-.9,1.06c.07,2.59-4.48,5.81-20.19,6.21s-19.49-2.62-19.55-5.21c-.01-.52-.95-1.01-1.87-.99,0,0-.91.54-.9,1.06.09,3.62,6.64,6.57,22.35,6.17s22.11-3.66,22.01-7.29c-.01-.52-.03-1.04-.95-1.01Z"/>
+            <path fill-rule="evenodd" d="M42.66,53.04s.93-.5.94-1.02c.04-2.59,4.7-5.63,20.42-5.4s19.37,3.39,19.33,5.97c0,.52.91,1.05,1.83,1.06,0,0,.93-.5.94-1.02.05-3.62-6.38-6.82-22.09-7.05-15.72-.23-22.23,2.79-22.29,6.41,0,.52-.01,1.04.91,1.05Z"/>
+            <path fill-rule="evenodd" d="M48.14,50.5v4.02l2.31-1.96-2.31-2.06Z"/>
+            <path fill-rule="evenodd" d="M69.59,53.06s.15.02.16-.11c.07-.64.91-1.33,3.43-1.05s3.03,1.11,2.96,1.75c-.01.13.13.14.28.16,0,0,.15.02.16-.11.12-1.02-.83-1.91-3.36-2.19s-3.66.37-3.77,1.4q-.01.13.13.14Z"/>
+            <ellipse cx="71.2" cy="52.88" rx=".43" ry=".76"/>
+            <ellipse cx="58.54" cy="52.2" rx=".68" ry=".52"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Densidad</div>
+          <div class="card-category">Carga en jaulas</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-divider"></div>
+        <div class="card-stat">13 <span>kg/m³</span></div>
+        <div class="card-desc">Carga máxima final permitida por metro cúbico de jaula para garantizar bienestar animal.</div>
+      </div>
+    </article>
+
+    <!-- 4 · Conversión -->
+    <article class="card" tabindex="0" role="button" aria-label="Factor de conversión alimenticia">
+      <div class="card-top">
+        <div class="card-icon">
+          <!-- barras -->
+          <svg viewBox="0 0 841.89 595.28" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" d="M600.77,429.87h-329.98c-5.08,0-10.15,6.78-10.15,6.78,0,6.78,5.08,13.57,10.15,13.57h329.98c5.08,0,5.08-6.78,5.08-13.57,0,0,0-6.78-5.08-6.78Z"/>
+            <path fill-rule="evenodd" d="M298.08,286.84h40.18v123.27h-40.18v-123.27ZM293.06,423.09h50.23q5.02,0,5.02-6.49v-136.25q0-6.49-5.02-6.49h-50.23s-5.02,0-5.02,6.49v136.25c0,6.49,5.02,6.49,5.02,6.49Z"/>
+            <path fill-rule="evenodd" d="M375.21,212.41h44.83v197.9h-44.83v-197.9ZM375.21,423.09h49.81v-217.05h-54.79v210.67q0,6.38,4.98,6.38Z"/>
+            <path fill-rule="evenodd" d="M456.99,130.57h40.18v279.8h-40.18V130.57ZM451.96,423.09h50.23s5.02,0,5.02-6.36V124.21l-5.02-6.36h-50.23c-5.02,0-5.02,6.36-5.02,6.36v292.51q0,6.36,5.02,6.36Z"/>
+            <path fill-rule="evenodd" d="M539.18,82.97h40.18v327.52h-40.18V82.97ZM534.16,423.09h50.23s5.02,0,5.02-6.3V76.67l-5.02-6.3h-50.23c-5.02,0-5.02,6.3-5.02,6.3v340.12q0,6.3,5.02,6.3Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Conversión</div>
+          <div class="card-category">Factor alimenticio</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-divider"></div>
+        <div class="card-stat">1 : 1.2 <span>FCA</span></div>
+        <div class="card-desc">Relación entre alimento suministrado y ganancia de peso vivo. Rango eficiente: 1:1 a 1:1.2.</div>
+      </div>
+    </article>
+
+    <!-- 5 · Supervivencia -->
+    <article class="card" tabindex="0" role="button" aria-label="Tasa de supervivencia en fase inicial">
+      <div class="card-top">
+        <div class="card-icon">
+          <!-- campeon -->
+          <svg viewBox="0 0 104 89" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" d="M79.63,40.2c-2.43,6.37-5.68,9.1-10.55,10.01,3.25-7.28,4.87-14.56,5.68-20.02h6.49c0,.91,0,5.46-1.62,10.01ZM65.02,52.04c-3.25,7.28-4.06,11.83-2.43,16.38,1.62,3.64,4.87,7.28,8.12,8.19v.91h-28.41v-.91c3.25-.91,6.49-4.55,8.12-8.19h8.12c.81,0,1.62-.91,1.62-1.82,0,0-.81-.91-1.62-.91h-7.3c.81-3.64-.81-8.19-3.25-13.65-.81-1.82-1.62-4.55-2.43-6.37h8.12c.81,0,.81-.91.81-.91,0-.91,0-1.82-.81-1.82h-8.93c-.81-.91-1.62-2.73-1.62-3.64h17.04c.81,0,1.62-.91,1.62-1.82s-.81-.91-1.62-.91h-17.86c0-1.82-.81-3.64-.81-4.55h25.97c.81,0,.81-.91.81-1.82s0-.91-.81-.91h-25.97c-.81-1.82-.81-3.64-.81-4.55h31.65c0,3.64-.81,14.56-7.3,27.3ZM33.37,40.2c-1.62-4.55-1.62-9.1-1.62-10.01h6.49q0,.91.81.91c0,1.82,0,3.64.81,6.37v.91c1.62,3.64,2.43,8.19,4.06,11.83-4.87-.91-8.12-3.64-10.55-10.01ZM81.25,27.46h-6.49c.81-2.73.81-4.55.81-4.55,0-.91-.81-.91-1.62-.91h-34.9q-.81,0-.81.91v4.55h-6.49c-1.62,0-3.25.91-3.25,2.73,0,.91,0,6.37,2.43,11.83,2.43,7.28,7.3,10.92,13.8,11.83h.81c3.25,5.46,4.06,10.01,2.43,12.74-.81,3.64-4.87,7.28-7.3,7.28q-.81.91-.81,1.82v3.64c0,.91.81.91,1.62.91h30.84q.81,0,.81-.91v-3.64q0-.91-.81-1.82c-2.43,0-5.68-3.64-7.3-7.28-.81-2.73,0-7.28,2.43-12.74h.81c6.49-.91,11.36-4.55,13.8-11.83,2.43-5.46,2.43-10.92,2.43-11.83,0-1.82-1.62-2.73-3.25-2.73Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Supervivencia</div>
+          <div class="card-category">Fase inicial</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-divider"></div>
+        <div class="card-stat">99 <span>%</span></div>
+        <div class="card-desc">Tasa de supervivencia esperada en condiciones óptimas. Mortalidad admisible: solo 1%.</div>
+      </div>
+    </article>
+
+    <!-- 6 · Oxígeno -->
+    <article class="card" tabindex="0" role="button" aria-label="Nivel de oxígeno disuelto">
+      <div class="card-top">
+        <div class="card-icon">
+          <!-- circulo estadistico -->
+          <svg viewBox="0 0 104 89" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" d="M45.77,53.12c-2.34.46-5.16-.46-7.5-1.84-4.22-3.22-5.16-9.66-1.88-13.8,1.41-1.84,3.75-3.22,6.09-3.68l1.41,9.66v.46l7.97,5.98c-1.41,1.84-3.75,2.76-6.09,3.22ZM45.3,43l-1.41-10.12c-.47-.46-.47-.92-.94-.92-3.28.46-5.62,2.3-7.5,4.6-4.22,5.06-2.81,11.96,1.88,15.64,2.81,1.84,5.62,2.76,8.91,2.3,2.81-.46,5.62-1.84,7.5-4.6v-.92l-8.44-5.98Z"/>
+            <path fill-rule="evenodd" d="M58.08,48.09l-6.98-5.49,5.59-7.31c3.72,3.2,4.19,8.69,1.4,12.8ZM56.69,33.46h-.47s-.47,0-.47.46l-6.52,8.23v.91l8.84,6.4h.93c3.72-5.03,2.79-12.34-2.33-16Z"/>
+            <path fill-rule="evenodd" d="M52.34,32.16l-5.23,6.48-.95-8.33c2.38,0,4.28.46,6.18,1.85ZM46.64,40.96h.95l6.65-8.8v-.46s0-.46-.48-.46c-2.38-1.85-5.7-2.78-8.55-2.31q-.48.46-.48.93l1.43,10.65q0,.46.47.46Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Oxígeno Disuelto</div>
+          <div class="card-category">Calidad del agua</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-divider"></div>
+        <div class="card-stat">7–9 <span>ppm (mg/L)</span></div>
+        <div class="card-desc">Concentración ideal de oxígeno disuelto para mantener el metabolismo aeróbico activo.</div>
+      </div>
+    </article>
+
+    <!-- 7 · Inversión Alimento -->
+    <article class="card" tabindex="0" role="button" aria-label="Porcentaje de costos en alimentación">
+      <div class="card-top">
+        <div class="card-icon">
+          <!-- pescando -->
+          <svg viewBox="0 0 104 89" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" d="M32.42,48.61c-.58-.71-.51-1.36-.45-2.01l1.3-9.38c.29.36,1.3.13,1.95.2.65.07,1.59.49,1.95.2l-.65,9.45c-.13,1.3-1.21,2.17-2.51,2.04-.65-.07-1.3-.13-1.59-.49ZM42.48,33.88c-2.15,1.75-4.52,2.49-7.12,2.23-5.2-.53-8.98-5.17-8.73-10.72.56-2.24,1.48-4.77,3.63-6.52,1.79-1.46,4.52-2.49,7.12-2.23,5.49.88,9.27,5.53,8.73,10.72-.27,2.6-1.84,5.06-3.63,6.52ZM31.34,49.48c.58.71,1.52,1.14,2.17,1.2l.65.07c.65.07,1.66-.16,2.37-.74s1.14-1.52,1.57-2.47l.72-10.1c2.02-.45,3.09-1.33,4.52-2.49,2.15-1.75,3.72-4.22,4.06-7.46.61-5.84-3.76-11.21-9.89-12.15-3.25-.33-5.98.71-8.13,2.46-2.51,2.04-3.79,4.86-4.06,7.46-.54,5.19,2.3,9.42,6.36,11.47l-1.37,10.03c.22,1.01.45,2.01,1.03,2.73Z"/>
+            <ellipse cx="39.39" cy="25.62" rx=".79" ry=".9"/>
+            <path fill-rule="evenodd" d="M65.91,53.45l-19.25-5.5c-3.55-1.01-4.95-3.76-4.23-6.29.62-2.17,3.67-3.25,6.81-2.74.51.14.61-.22.71-.58,1.13-2.02,4.07-2.74,7.11-1.88,2.53.72,4.75,2.53,4.85,4.12.4.51.91.65.91.65l1.52.43c2.03.58,3.24,2.1,3.43,3.33-.1.36.3.87.81,1.01,2.53.72,4.65,2.89,4.03,5.06s-4.18,3.11-6.71,2.38Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Costo Alimento</div>
+          <div class="card-category">Estructura de inversión</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-divider"></div>
+        <div class="card-stat">50–60 <span>% del costo total</span></div>
+        <div class="card-desc">El alimento es el rubro más significativo en la estructura de costos operativos del cultivo.</div>
+      </div>
+    </article>
+
+    <!-- 8 · pH -->
+    <article class="card" tabindex="0" role="button" aria-label="pH ideal del agua de cultivo">
+      <div class="card-top">
+        <div class="card-icon">
+          <!-- datos -->
+          <svg viewBox="0 0 104 89" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" d="M85.67,19.95h-1.38c-.46,0-.92.46-.92.46,0,.46.46.93.92.93h1.38c.92,0,1.38.46,1.38,1.39v20.43c0,.93-.46,1.86-1.38,1.86h-17.48c-.92,0-1.38-.93-1.38-1.86v-20.43c0-.93.46-1.39,1.38-1.39h1.84s.46-.46.46-.93l-.46-.46h-1.84c-1.38,0-2.76,1.39-2.76,2.79v20.43c0,1.86,1.38,2.79,2.76,2.79h17.48c1.38,0,2.76-.93,2.76-2.79v-20.43c0-1.39-1.38-2.79-2.76-2.79Z"/>
+            <path fill-rule="evenodd" d="M72.35,19.32c0-.47.46-.47.92-.47h7.82s.46,0,.46.47v3.27c0,.47-.46.47-.46.47h-7.82c-.46,0-.92,0-.92-.47v-3.27ZM73.27,24.45h7.82c.92,0,1.84-.93,1.84-1.87v-3.27c0-.93-.92-1.87-1.84-1.87h-7.82c-1.38,0-1.84.93-1.84,1.87v3.27c0,.93.46,1.87,1.84,1.87Z"/>
+            <path fill-rule="evenodd" d="M83.99,27.95h-14.09s-.47,0-.47.5.47.5.47.5h14.09c.47,0,.94,0,.94-.5s-.47-.5-.94-.5Z"/>
+            <path fill-rule="evenodd" d="M83.99,31.45h-14.09s-.47,0-.47.25.47.25.47.25h14.09c.47,0,.94,0,.94-.25s-.47-.25-.94-.25Z"/>
+            <path fill-rule="evenodd" d="M83.99,34.45h-14.09l-.47.5c0,.5.47.5.47.5h14.09c.47,0,.94,0,.94-.5,0,0-.47-.5-.94-.5Z"/>
+            <path fill-rule="evenodd" d="M67,42.48l2.5-2.6,1.36,3.73-3.86-1.13ZM64.02,40.22l2.98-2.92,2.17,2.13-2.72,2.88-2.43-2.09ZM57.29,34.11l2.72-2.88,6.4,5.67-2.72,2.88-6.4-5.67ZM56.67,31.74l.92-.88c.44-.56,1.25-.44,2.1-.07l-2.72,2.88c-.63-.64-.77-1.61-.3-1.93ZM71.71,43.98l-1.77-4.66-9.75-8.61c-.92-.84-2.28-1.13-2.94-.29l-.92.88c-.92.88-.73,2.08.19,2.93l9.75,8.61,4.96,1.46.26-.04.26-.04-.04-.24Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">pH del Agua</div>
+          <div class="card-category">Acidez / Alcalinidad</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-divider"></div>
+        <div class="card-stat">7–9 <span>pH</span></div>
+        <div class="card-desc">Rango de potencial de hidrógeno óptimo para el bienestar y crecimiento normal de la trucha.</div>
+      </div>
+    </article>
+
+    <!-- 9 · CO2 -->
+    <article class="card" tabindex="0" role="button" aria-label="Nivel de dióxido de carbono en el agua">
+      <div class="card-top">
+        <div class="card-icon">
+          <!-- calendario -->
+          <svg viewBox="0 0 104 89" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" d="M82.71,32.57H25.84v-3.19c0-2.4,1.9-3.99,4.74-3.99h5.69v3.19c0,.8.95,1.6,1.9,1.6s1.9-.8,1.9-1.6v-3.19h29.38v3.19c0,.8,0,1.6.95,1.6s1.9-.8,1.9-1.6v-3.19h6.63c1.9,0,3.79,1.6,3.79,3.99v3.19ZM82.71,66.11c0,1.6-1.9,3.19-3.79,3.19H30.58c-2.84,0-4.74-1.6-4.74-3.19v-30.34h56.87v30.34ZM78.92,22.99h-6.63v-2.4c0-.8-.95-1.6-1.9-1.6s-.95.8-.95,1.6v2.4h-29.38v-2.4c0-.8-.95-1.6-1.9-1.6s-1.9.8-1.9,1.6v2.4h-5.69c-4.74,0-7.58,2.4-7.58,6.39v36.73c0,3.19,2.84,6.39,7.58,6.39h48.34c3.79,0,7.58-3.19,7.58-6.39V29.38c0-3.99-3.79-6.39-7.58-6.39Z"/>
+            <path fill-rule="evenodd" d="M38.08,55.87h4.66v4.71h-4.66v-4.71ZM36.22,62.15h8.38l.93-.78v-7.06l-.93-.78h-8.38l-.93.78v7.06l.93.78Z"/>
+            <path fill-rule="evenodd" d="M51.47,55.87h5.53v4.71h-5.53v-4.71ZM50.55,62.15h7.37c.92,0,.92-.78.92-.78v-7.06s0-.78-.92-.78h-7.37c-.92,0-.92.78-.92.78v7.06s0,.78.92.78Z"/>
+            <path fill-rule="evenodd" d="M65.74,55.87h5.59v4.71h-5.59v-4.71ZM64.81,62.15h7.45l.93-.78v-7.06l-.93-.78h-7.45c-.93,0-1.86.78-1.86.78v7.06s.93.78,1.86.78Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">CO₂ en Agua</div>
+          <div class="card-category">Respiración / Calidad</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-divider"></div>
+        <div class="card-stat">0–2 <span>ppm</span></div>
+        <div class="card-desc">Concentración óptima de anhídrido carbónico. Niveles altos causan estrés y mortalidad.</div>
+      </div>
+    </article>
+
+    <!-- 10 · Profundidad -->
+    <article class="card" tabindex="0" role="button" aria-label="Profundidad de instalación de jaulas">
+      <div class="card-top">
+        <div class="card-icon">
+          <!-- casa -->
+          <svg viewBox="0 0 104 89" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" d="M64.14,51.8c-.46,0-.92.46-.92.93v14.87h-8.3v-12.08c0-.46,0-.93-.46-.93h-6.92c-.46,0-.92.46-.92.93v12.08h-7.84v-14.87c0-.46-.46-.93-.92-.93h-1.84l2.77-2.79h23.97l3.23,2.79h-1.84ZM53.54,67.61h-5.07v-11.15h5.07v11.15ZM50.77,37.86l10.6,9.76h-20.75l2.77-2.79h10.6c.46,0,.92,0,.92-.46s-.46-.93-.92-.93h-9.22l5.99-5.58ZM68.29,51.8l-16.6-15.34q-.46-.46-.92-.46s-.46,0-.46.46l-17.06,15.34v.93c0,.46.46.46.92.46h2.77v14.87c0,.46.46.93.92.93h26.28c.46,0,.46-.46.46-.93v-14.87h3.23c.46,0,.92,0,.92-.46s0-.46-.46-.93Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Profundidad</div>
+          <div class="card-category">Instalación de jaulas</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-divider"></div>
+        <div class="card-stat">10–20 <span>metros</span></div>
+        <div class="card-desc">Rango de profundidad recomendada para el anclaje y flotación estable de las jaulas en cuerpos de agua.</div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="site-footer">
+    <p class="footer-source">
+      <strong>Fuente:</strong> Mendoza, R. &amp; Palomino, A. (2004). <em>Manual de cultivo de trucha arco iris en jaulas flotantes.</em> Lima: FONDEPES — Fondo Nacional de Desarrollo Pesquero.
+    </p>
+    <p class="footer-credit">Diseñado por: <strong>Carlos Villar</strong></p>
+  </footer>
+
+  <script>
+    // Toggle active state on click (for touch devices)
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        const wasActive = card.classList.contains('active');
+        document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+        if (!wasActive) card.classList.add('active');
+      });
+
+      // Keyboard support
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.click();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
